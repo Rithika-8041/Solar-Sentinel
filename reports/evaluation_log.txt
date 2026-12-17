@@ -1,0 +1,161 @@
+Networks: warning = LSTM, forecast = GRU
+
+==========================================================================
+1. FINAL EXAM, NIST 2018: how accurate are the models?
+==========================================================================
+Forecast model, all 2018 days (errors are % of rated power):
+                         MAE_%  RMSE_%     R2  bias_%
+No change                8.161  12.758  0.760   0.036
+No change, sun-adjusted  6.261  11.235  0.814  -0.352
+Linear regression        7.039  10.645  0.833   1.530
+Network                  6.105  10.585  0.835   1.378
+
+Forecast model, healthy 2018 days only:
+                         MAE_%  RMSE_%     R2  bias_%
+No change                8.336  12.891  0.754   0.041
+No change, sun-adjusted  6.390  11.349  0.809  -0.341
+Linear regression        6.988  10.582  0.834   1.340
+Network                  5.849   9.799  0.858   1.003
+
+Average error by minutes ahead, all days:
+    No change  No change, sun-adjusted  Linear regression  Network
+5        3.32                     3.10               3.51     3.39
+15       5.87                     5.12               5.68     5.17
+30       8.07                     6.39               7.14     6.29
+45      10.00                     7.30               8.24     7.00
+60      11.82                     8.06               9.16     7.51
+
+Warning model, healthy 2018 days (it predicts HEALTHY power, so faults are not its errors):
+                  MAE_%  RMSE_%     R2  bias_%
+Network           1.551   2.427  0.990   1.174
+Sunlight formula  2.020   3.277  0.982   1.469
+
+==========================================================================
+2. NIST 2018: does accuracy change with the weather? (healthy days)
+==========================================================================
+Average error, % of rated power:
+                      sequences  Network  Sunlight formula
+Weak sun, under 200       12557     0.97              1.09
+Medium sun, 200-600       15115     1.52              1.98
+Strong sun, over 600      12845     2.16              2.98
+Steady past hour          29685     1.40              1.74
+Changing clouds           10832     1.96              2.79
+Panels under 10 C          5764     1.30              2.25
+Panels over 45 C           6171     2.06              3.41
+
+==========================================================================
+3. WARNING RULES, set on healthy 2017 data only
+==========================================================================
+Network: warn when 11 of the last 12 readings lose more than the limit
+  limits from weak to strong sun: 9.7%, 5.4%, 4.4%, 6.9%
+  healthy 2017 days with a false alarm: 2.1%   days noticed with a simulated 10% loss: 90.8%
+Sunlight formula: warn when 9 of the last 12 readings lose more than the limit
+  limits from weak to strong sun: 24.0%, 8.1%, 8.2%, 11.6%
+  healthy 2017 days with a false alarm: 6.5%   days noticed with a simulated 10% loss: 78.1%
+
+==========================================================================
+4. NIST 2018: warnings on days the rules have never seen
+==========================================================================
+Network: flagged 9 of 10 low-output days; alarms on 46 of 323 other days
+Sunlight formula: flagged 9 of 10 low-output days; alarms on 35 of 323 other days
+Low output = under 0.70 of rated performance. This is a rule of thumb, not a verified fault label.
+
+==========================================================================
+5. CASE STUDY: the slow decline of April 2016 (2016-04-15 to 2016-05-04)
+==========================================================================
+This period was not used for training, but we chose it because we had seen the decline.
+            loss_%                 worst_state first_alarm
+2016-04-10    -1.8                      Normal           -
+2016-04-11    -3.3                     Monitor           -
+2016-04-12    -1.7                      Normal           -
+2016-04-13    -1.2                      Normal           -
+2016-04-14    -1.6                      Normal           -
+2016-04-15    71.6       High underperformance       10:20
+2016-04-16   100.0       High underperformance       07:05
+2016-04-17   100.0       High underperformance       07:05
+2016-04-18    51.4       High underperformance       07:05
+2016-04-19    -2.6                      Normal           -
+2016-04-20     0.0                     Monitor           -
+2016-04-21     5.9  Potential underperformance       10:55
+2016-04-22    15.9       High underperformance       10:55
+2016-04-23    15.6  Potential underperformance       12:20
+2016-04-24    12.8  Potential underperformance       07:35
+2016-04-25    35.5       High underperformance       07:40
+2016-04-26    65.4       High underperformance       08:05
+2016-04-27    14.5                     Monitor           -
+2016-04-28    -4.2                      Normal           -
+2016-04-29    10.4                     Monitor           -
+2016-04-30     2.4                     Monitor           -
+2016-05-01     1.8                      Normal           -
+2016-05-02    11.4       High underperformance       14:20
+2016-05-03    -0.3                     Monitor           -
+2016-05-04    84.1       High underperformance       10:45
+2016-05-05     0.7                      Normal           -
+2016-05-06    -4.9                      Normal           -
+
+==========================================================================
+6. INDEPENDENT PLANT, La Reunion: accuracy without any retraining
+==========================================================================
+Warning model on inverter 2 (never shaded), as trained:
+                  MAE_%  RMSE_%     R2  bias_%
+Network           5.837   6.752  0.920   5.724
+Sunlight formula  6.723   7.728  0.895   6.683
+
+Forecast model on inverter 2, as trained:
+                          MAE_%  RMSE_%     R2  bias_%
+No change                10.290  14.896  0.615   0.358
+No change, sun-adjusted   8.373  13.511  0.683   0.944
+Linear regression         8.399  12.546  0.727   2.853
+Network                   8.962  13.129  0.701   5.191
+
+==========================================================================
+7. La Reunion: can it find the real shading? (scored from 1 February 2022)
+==========================================================================
+A = exactly as trained on NIST
+B = expected power multiplied by one number, learned from the unshaded start-up months
+C = B, plus limits learned from the same start-up months
+Start-up months end on 2022-01-31, before any labelled shading, and are not scored.
+
+                     precision  recall     F1  false_alarm_rate  median_delay_min
+Network, A               0.048   0.935  0.092             0.716               0.0
+Network, B               0.233   0.799  0.361             0.103              40.0
+Network, C               0.267   0.777  0.397             0.083              40.0
+Sunlight formula, A      0.053   0.951  0.100             0.664               0.0
+Sunlight formula, B      0.496   0.770  0.603             0.030              35.0
+Sunlight formula, C      0.297   0.860  0.442             0.079              30.0
+
+Readings (confusion matrix):
+                       TP     FP   FN     TN
+Network, A           1286  25318   90  10045
+Network, B           1100   3626  276  31737
+Network, C           1069   2935  307  32428
+Sunlight formula, A  1308  23469   68  11894
+Sunlight formula, B  1060   1077  316  34286
+Sunlight formula, C  1184   2797  192  32566
+
+Whole days:
+                     shaded_days  shaded_days_caught  other_days  other_days_with_alarm  inv2_days_with_alarm_%
+Network, A                    23                  23         361                    358                    99.0
+Network, B                    23                  23         361                    254                    71.4
+Network, C                    23                  23         361                    150                    35.4
+Sunlight formula, A           23                  23         361                    352                    96.9
+Sunlight formula, B           23                  23         361                    113                    33.3
+Sunlight formula, C           23                  23         361                    143                    35.7
+
+B multiplies expected power by: Network inv1 0.857, Network inv2 0.886, Sunlight formula inv1 0.831, Sunlight formula inv2 0.859
+
+==========================================================================
+8. La Reunion: network with B, by type of shading
+==========================================================================
+                 readings  days  average_loss_%  readings_flagged_%
+Whole array           101     2       98.300003                96.0
+1 module               33     1       12.500000                72.7
+2 modules              39     1       34.200001                79.5
+3 modules              52     1       50.099998                84.6
+1/3 of a module        70     3       18.500000               100.0
+2/3 of a module       112     4       17.200001                57.1
+Intermittent          969    11       23.500000                79.5
+
+Saved models/warning_rules.json, reports/evaluation_results.json and charts 09 to 12.
+
+Done.

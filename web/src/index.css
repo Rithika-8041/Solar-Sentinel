@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", sans-serif;
+  --color-ink: #10233f;
+  --color-soft: #51637c;
+  --color-line: #d5dfea;
+  --color-mist: #eef4fa;
+  --color-sun: #ffc533;
+  --color-cell: #1d4e9e;
+  --color-good: #157a4a;
+  --color-watch: #a15c00;
+  --color-low: #bf2f2f;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display font-bold tracking-tight text-balance;
+  }
+  button, summary, [type="range"] {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-cell;
+  }
+}
+
+/* Used by the Spline component while a scene loads. */
+.loader {
+  @apply size-8 animate-spin rounded-full border-4 border-white/40 border-t-white;
+}
+
+/* One slider style, with the filled part set from --fill. */
+.slider {
+  appearance: none;
+  height: 2.25rem;
+  width: 100%;
+  background: linear-gradient(to right, var(--color-sun) var(--fill, 50%), var(--color-line) var(--fill, 50%)) center / 100% 0.5rem no-repeat;
+  border-radius: 999px;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: white;
+  border: 0.4rem solid var(--color-ink);
+}
+.slider::-moz-range-thumb {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: white;
+  border: 0.4rem solid var(--color-ink);
+}

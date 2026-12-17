@@ -1,0 +1,476 @@
+{
+  "forecast_2018": {
+    "No change": {
+      "MAE_%": 8.161375663967414,
+      "RMSE_%": 12.757747052619898,
+      "R2": 0.7597404774077401,
+      "bias_%": 0.03616971322071234
+    },
+    "No change, sun-adjusted": {
+      "MAE_%": 6.261302527514531,
+      "RMSE_%": 11.23512714654036,
+      "R2": 0.8136674966296064,
+      "bias_%": -0.3515856676306662
+    },
+    "Linear regression": {
+      "MAE_%": 7.038878039000529,
+      "RMSE_%": 10.645210283779338,
+      "R2": 0.8327211149544502,
+      "bias_%": 1.5295967973068931
+    },
+    "Network": {
+      "MAE_%": 6.1051338864362465,
+      "RMSE_%": 10.584575169572709,
+      "R2": 0.8346213286356027,
+      "bias_%": 1.3775270649347482
+    }
+  },
+  "forecast_2018_healthy": {
+    "No change": {
+      "MAE_%": 8.336357302073854,
+      "RMSE_%": 12.891169275012167,
+      "R2": 0.754120220600167,
+      "bias_%": 0.040587649789897776
+    },
+    "No change, sun-adjusted": {
+      "MAE_%": 6.3904469235268255,
+      "RMSE_%": 11.349355926684543,
+      "R2": 0.8094185509744932,
+      "bias_%": -0.340789896024943
+    },
+    "Linear regression": {
+      "MAE_%": 6.988029491296752,
+      "RMSE_%": 10.582453664330622,
+      "R2": 0.8343044123782027,
+      "bias_%": 1.3401019468751099
+    },
+    "Network": {
+      "MAE_%": 5.848755278713997,
+      "RMSE_%": 9.799230329823015,
+      "R2": 0.8579235411597292,
+      "bias_%": 1.0034430344748766
+    }
+  },
+  "warning_2018_healthy": {
+    "Network": {
+      "MAE_%": 1.5514490354882635,
+      "RMSE_%": 2.4266793748776214,
+      "R2": 0.9901714261918831,
+      "bias_%": 1.1743889666531655
+    },
+    "Sunlight formula": {
+      "MAE_%": 2.0204047903051547,
+      "RMSE_%": 3.276548177582328,
+      "R2": 0.9820816167353755,
+      "bias_%": 1.469144014144387
+    }
+  },
+  "conditions_2018": {
+    "Weak sun, under 200": {
+      "sequences": 12557,
+      "Network": 0.9703458547592163,
+      "Sunlight formula": 1.0877717733383179
+    },
+    "Medium sun, 200-600": {
+      "sequences": 15115,
+      "Network": 1.5202383995056152,
+      "Sunlight formula": 1.97835111618042
+    },
+    "Strong sun, over 600": {
+      "sequences": 12845,
+      "Network": 2.1562492847442627,
+      "Sunlight formula": 2.98161244392395
+    },
+    "Steady past hour": {
+      "sequences": 29685,
+      "Network": 1.4022759199142456,
+      "Sunlight formula": 1.737841248512268
+    },
+    "Changing clouds": {
+      "sequences": 10832,
+      "Network": 1.9602569341659546,
+      "Sunlight formula": 2.7947676181793213
+    },
+    "Panels under 10 C": {
+      "sequences": 5764,
+      "Network": 1.299203872680664,
+      "Sunlight formula": 2.245020866394043
+    },
+    "Panels over 45 C": {
+      "sequences": 6171,
+      "Network": 2.056403636932373,
+      "Sunlight formula": 3.4137978553771973
+    }
+  },
+  "rules": {
+    "Network": {
+      "quantile": 0.95,
+      "limits": [
+        0.09667333960533142,
+        0.0536128394305706,
+        0.04350562021136284,
+        0.0690888985991478
+      ],
+      "look_back": 12,
+      "needed": 11,
+      "false_alarm_days": 0.020710059171597635,
+      "practice_found": 0.908284023668639,
+      "false_alarm_days_2017": 0.020710059171597635,
+      "practice_found_2017": 0.908284023668639
+    },
+    "Sunlight formula": {
+      "quantile": 0.95,
+      "limits": [
+        0.24049396812915802,
+        0.08066297322511673,
+        0.0819191038608551,
+        0.11645323038101196
+      ],
+      "look_back": 12,
+      "needed": 9,
+      "false_alarm_days": 0.0650887573964497,
+      "practice_found": 0.7810650887573964,
+      "false_alarm_days_2017": 0.0650887573964497,
+      "practice_found_2017": 0.7810650887573964
+    }
+  },
+  "nist_2018_warnings": {
+    "Network": {
+      "low_output_days": 10,
+      "flagged": 9,
+      "other_days": 323,
+      "alarms_on_other_days": 46
+    },
+    "Sunlight formula": {
+      "low_output_days": 10,
+      "flagged": 9,
+      "other_days": 323,
+      "alarms_on_other_days": 35
+    }
+  },
+  "april_2016": {
+    "2016-04-10": {
+      "loss_%": -1.8,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-04-11": {
+      "loss_%": -3.3,
+      "worst_state": "Monitor",
+      "first_alarm": "-"
+    },
+    "2016-04-12": {
+      "loss_%": -1.7,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-04-13": {
+      "loss_%": -1.2,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-04-14": {
+      "loss_%": -1.6,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-04-15": {
+      "loss_%": 71.6,
+      "worst_state": "High underperformance",
+      "first_alarm": "10:20"
+    },
+    "2016-04-16": {
+      "loss_%": 100.0,
+      "worst_state": "High underperformance",
+      "first_alarm": "07:05"
+    },
+    "2016-04-17": {
+      "loss_%": 100.0,
+      "worst_state": "High underperformance",
+      "first_alarm": "07:05"
+    },
+    "2016-04-18": {
+      "loss_%": 51.4,
+      "worst_state": "High underperformance",
+      "first_alarm": "07:05"
+    },
+    "2016-04-19": {
+      "loss_%": -2.6,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-04-20": {
+      "loss_%": 0.0,
+      "worst_state": "Monitor",
+      "first_alarm": "-"
+    },
+    "2016-04-21": {
+      "loss_%": 5.9,
+      "worst_state": "Potential underperformance",
+      "first_alarm": "10:55"
+    },
+    "2016-04-22": {
+      "loss_%": 15.9,
+      "worst_state": "High underperformance",
+      "first_alarm": "10:55"
+    },
+    "2016-04-23": {
+      "loss_%": 15.6,
+      "worst_state": "Potential underperformance",
+      "first_alarm": "12:20"
+    },
+    "2016-04-24": {
+      "loss_%": 12.8,
+      "worst_state": "Potential underperformance",
+      "first_alarm": "07:35"
+    },
+    "2016-04-25": {
+      "loss_%": 35.5,
+      "worst_state": "High underperformance",
+      "first_alarm": "07:40"
+    },
+    "2016-04-26": {
+      "loss_%": 65.4,
+      "worst_state": "High underperformance",
+      "first_alarm": "08:05"
+    },
+    "2016-04-27": {
+      "loss_%": 14.5,
+      "worst_state": "Monitor",
+      "first_alarm": "-"
+    },
+    "2016-04-28": {
+      "loss_%": -4.2,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-04-29": {
+      "loss_%": 10.4,
+      "worst_state": "Monitor",
+      "first_alarm": "-"
+    },
+    "2016-04-30": {
+      "loss_%": 2.4,
+      "worst_state": "Monitor",
+      "first_alarm": "-"
+    },
+    "2016-05-01": {
+      "loss_%": 1.8,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-05-02": {
+      "loss_%": 11.4,
+      "worst_state": "High underperformance",
+      "first_alarm": "14:20"
+    },
+    "2016-05-03": {
+      "loss_%": -0.3,
+      "worst_state": "Monitor",
+      "first_alarm": "-"
+    },
+    "2016-05-04": {
+      "loss_%": 84.1,
+      "worst_state": "High underperformance",
+      "first_alarm": "10:45"
+    },
+    "2016-05-05": {
+      "loss_%": 0.7,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    },
+    "2016-05-06": {
+      "loss_%": -4.9,
+      "worst_state": "Normal",
+      "first_alarm": "-"
+    }
+  },
+  "reunion_accuracy": {
+    "Network": {
+      "MAE_%": 5.8371151962367485,
+      "RMSE_%": 6.751895067511635,
+      "R2": 0.9195222684058079,
+      "bias_%": 5.7236718544480745
+    },
+    "Sunlight formula": {
+      "MAE_%": 6.722644102373108,
+      "RMSE_%": 7.727962860910502,
+      "R2": 0.8945723780319507,
+      "bias_%": 6.682940287363344
+    }
+  },
+  "reunion_forecast": {
+    "No change": {
+      "MAE_%": 10.289660398522868,
+      "RMSE_%": 14.896475887577434,
+      "R2": 0.6152231500236537,
+      "bias_%": 0.3581667868432893
+    },
+    "No change, sun-adjusted": {
+      "MAE_%": 8.373389815889846,
+      "RMSE_%": 13.511245294339973,
+      "R2": 0.6834570713249194,
+      "bias_%": 0.9444214003527407
+    },
+    "Linear regression": {
+      "MAE_%": 8.398938987662595,
+      "RMSE_%": 12.546006359744702,
+      "R2": 0.7270690004750056,
+      "bias_%": 2.852664140833346
+    },
+    "Network": {
+      "MAE_%": 8.961860339282639,
+      "RMSE_%": 13.128886749117912,
+      "R2": 0.7011194435332528,
+      "bias_%": 5.191224979173647
+    }
+  },
+  "reunion_detection": {
+    "Network, A": {
+      "precision": 0.04833859569989475,
+      "recall": 0.934593023255814,
+      "F1": 0.09192280200142959,
+      "false_alarm_rate": 0.7159460453015865,
+      "TP": 1286,
+      "FP": 25318,
+      "FN": 90,
+      "TN": 10045,
+      "shaded_days": 23,
+      "shaded_days_caught": 23,
+      "median_delay_min": 0.0,
+      "other_days": 361,
+      "other_days_with_alarm": 358,
+      "inv2_days_with_alarm_%": 98.95833333333334
+    },
+    "Network, B": {
+      "precision": 0.23275497249259416,
+      "recall": 0.7994186046511628,
+      "F1": 0.3605375286791216,
+      "false_alarm_rate": 0.10253654950089076,
+      "TP": 1100,
+      "FP": 3626,
+      "FN": 276,
+      "TN": 31737,
+      "shaded_days": 23,
+      "shaded_days_caught": 23,
+      "median_delay_min": 40.0,
+      "other_days": 361,
+      "other_days_with_alarm": 254,
+      "inv2_days_with_alarm_%": 71.35416666666666
+    },
+    "Network, C": {
+      "precision": 0.26698301698301696,
+      "recall": 0.7768895348837209,
+      "F1": 0.3973977695167286,
+      "false_alarm_rate": 0.08299635211944688,
+      "TP": 1069,
+      "FP": 2935,
+      "FN": 307,
+      "TN": 32428,
+      "shaded_days": 23,
+      "shaded_days_caught": 23,
+      "median_delay_min": 40.0,
+      "other_days": 361,
+      "other_days_with_alarm": 150,
+      "inv2_days_with_alarm_%": 35.41666666666667
+    },
+    "Sunlight formula, A": {
+      "precision": 0.05279089478145054,
+      "recall": 0.9505813953488372,
+      "F1": 0.10002676557182733,
+      "false_alarm_rate": 0.663659757373526,
+      "TP": 1308,
+      "FP": 23469,
+      "FN": 68,
+      "TN": 11894,
+      "shaded_days": 23,
+      "shaded_days_caught": 23,
+      "median_delay_min": 0.0,
+      "other_days": 361,
+      "other_days_with_alarm": 352,
+      "inv2_days_with_alarm_%": 96.875
+    },
+    "Sunlight formula, B": {
+      "precision": 0.49602246139447825,
+      "recall": 0.7703488372093024,
+      "F1": 0.6034728152576145,
+      "false_alarm_rate": 0.030455560896982724,
+      "TP": 1060,
+      "FP": 1077,
+      "FN": 316,
+      "TN": 34286,
+      "shaded_days": 23,
+      "shaded_days_caught": 23,
+      "median_delay_min": 35.0,
+      "other_days": 361,
+      "other_days_with_alarm": 113,
+      "inv2_days_with_alarm_%": 33.33333333333333
+    },
+    "Sunlight formula, C": {
+      "precision": 0.2974127103742778,
+      "recall": 0.8604651162790697,
+      "F1": 0.4420384543587829,
+      "false_alarm_rate": 0.07909396827192264,
+      "TP": 1184,
+      "FP": 2797,
+      "FN": 192,
+      "TN": 32566,
+      "shaded_days": 23,
+      "shaded_days_caught": 23,
+      "median_delay_min": 30.0,
+      "other_days": 361,
+      "other_days_with_alarm": 143,
+      "inv2_days_with_alarm_%": 35.67708333333333
+    }
+  },
+  "reunion_factors": {
+    "Network inv1": 0.8573307394981384,
+    "Network inv2": 0.8862006664276123,
+    "Sunlight formula inv1": 0.8311845064163208,
+    "Sunlight formula inv2": 0.8591739535331726
+  },
+  "reunion_by_type": {
+    "Whole array": {
+      "readings": 101,
+      "days": 2,
+      "average_loss_%": 98.28620910644531,
+      "readings_flagged_%": 96.03960396039604
+    },
+    "1 module": {
+      "readings": 33,
+      "days": 1,
+      "average_loss_%": 12.468833923339844,
+      "readings_flagged_%": 72.72727272727273
+    },
+    "2 modules": {
+      "readings": 39,
+      "days": 1,
+      "average_loss_%": 34.175865173339844,
+      "readings_flagged_%": 79.48717948717949
+    },
+    "3 modules": {
+      "readings": 52,
+      "days": 1,
+      "average_loss_%": 50.05945587158203,
+      "readings_flagged_%": 84.61538461538461
+    },
+    "1/3 of a module": {
+      "readings": 70,
+      "days": 3,
+      "average_loss_%": 18.45339012145996,
+      "readings_flagged_%": 100.0
+    },
+    "2/3 of a module": {
+      "readings": 112,
+      "days": 4,
+      "average_loss_%": 17.21120834350586,
+      "readings_flagged_%": 57.14285714285714
+    },
+    "Intermittent": {
+      "readings": 969,
+      "days": 11,
+      "average_loss_%": 23.538528442382812,
+      "readings_flagged_%": 79.46336429308566
+    }
+  }
+}

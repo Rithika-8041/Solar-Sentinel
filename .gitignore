@@ -1,0 +1,21 @@
+# Large or rebuildable data: download it again with the steps in README.md
+data/raw/
+data/processed/
+
+# Python and tools
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Zips and temporary model runs
+*.zip
+models/runs/
+
+# Never publish secrets
+.streamlit/secrets.toml
+.env

@@ -1,0 +1,65 @@
+
+======================================================================
+1. Warning model: power a healthy system should make now
+======================================================================
+Training sequences: 74,510   validation sequences: 41,573
+  LSTM  run 1: MAE 1.157%   best epoch 23 of 30   64 s
+  LSTM  run 2: MAE 1.123%   best epoch 31 of 38   84 s
+  LSTM  run 3: MAE 1.139%   best epoch 29 of 36   81 s
+  GRU   run 1: MAE 1.205%   best epoch 12 of 19   48 s
+  GRU   run 2: MAE 1.131%   best epoch 10 of 17   42 s
+  GRU   run 3: MAE 1.197%   best epoch 33 of 40   94 s
+
+Results on 2017 (errors are % of rated power, lower is better):
+                   MAE_%  MAE_spread  RMSE_%     R2
+Sunlight formula   1.550       0.000   2.947  0.986
+Linear regression  2.297       0.000   3.528  0.980
+LSTM               1.140       0.014   2.170  0.992
+GRU                1.177       0.033   2.217  0.992
+
+Chosen network: LSTM
+Compared with the best simple method (Sunlight formula): +26.5% (better)
+
+======================================================================
+2. Forecast model: power over the next 60 minutes
+======================================================================
+Training sequences: 90,623   validation sequences: 50,630
+  LSTM  run 1: MAE 6.277%   best epoch 60 of 60   165 s
+  LSTM  run 2: MAE 6.279%   best epoch 60 of 60   165 s
+  LSTM  run 3: MAE 6.290%   best epoch 45 of 52   132 s
+  GRU   run 1: MAE 6.221%   best epoch 59 of 60   165 s
+  GRU   run 2: MAE 6.294%   best epoch 38 of 45   129 s
+  GRU   run 3: MAE 6.244%   best epoch 40 of 47   132 s
+
+Results on 2017 (errors are % of rated power, lower is better):
+                         MAE_%  MAE_spread  RMSE_%     R2
+No change                8.938       0.000  13.589  0.744
+No change, sun-adjusted  6.814       0.000  11.954  0.802
+Linear regression        7.310       0.000  10.991  0.832
+LSTM                     6.282       0.006  10.225  0.855
+GRU                      6.253       0.030  10.199  0.856
+
+Chosen network: GRU (a tie, so the smaller one)
+Compared with the best simple method (No change, sun-adjusted): +8.2% (better)
+
+MAE by minutes ahead:
+    No change  No change, sun-adjusted  Linear regression   GRU
+5        3.74                     3.50               3.84  3.65
+15       6.42                     5.58               6.01  5.35
+30       8.84                     6.96               7.46  6.40
+45      10.92                     7.90               8.45  7.05
+60      12.91                     8.71               9.32  7.50
+
+======================================================================
+Saved
+======================================================================
+  models/best_forecast.keras  (219 KB)
+  models/best_warning.keras  (262 KB)
+  models/forecast_baselines.joblib  (4 KB)
+  models/warning_baselines.joblib  (1 KB)
+  reports/figures/06_training_loss.png  (113 KB)
+  reports/figures/07_model_comparison.png  (57 KB)
+  reports/figures/08_actual_vs_predicted.png  (179 KB)
+  reports/training_results.json  (37 KB)
+
+Done.
