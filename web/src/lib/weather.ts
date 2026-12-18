@@ -1,10 +1,10 @@
-/** Places and today's sunlight, from the free Open-Meteo service. No key is needed. */
+/** Places, and sunlight for today and tomorrow, from the free Open-Meteo service. No key is needed. */
 
 export interface Place { name: string; region: string; latitude: number; longitude: number }
 
 export interface Hour { hour: number; irradiance: number; airTemp: number; sunHeight: number }
 
-export interface Today { hours: Hour[]; nowHour: number; utcOffset: number }
+export interface Today { hours: Hour[]; tomorrow: Hour[]; nowHour: number; utcOffset: number }
 
 export const PLACES: Place[] = [
   { name: "Chennai", region: "India", latitude: 13.08, longitude: 80.27 },
@@ -53,7 +53,7 @@ export async function getToday(place: Place, signal: AbortSignal): Promise<Today
     tilt: String(Math.round(Math.min(Math.max(Math.abs(place.latitude), 10), 40))),
     azimuth: place.latitude >= 0 ? "0" : "180",
     timezone: "auto",
-    forecast_days: "1",
+    forecast_days: "2",
   })
   const response = await fetch(`https://api.open-meteo.com/v1/forecast?${query}`, { signal })
   if (!response.ok) throw new Error("weather failed")
@@ -69,5 +69,5 @@ export async function getToday(place: Place, signal: AbortSignal): Promise<Today
     }
   })
   const local = new Date(Date.now() + offset * 1000)
-  return { hours, nowHour: local.getUTCHours(), utcOffset: offset / 3600 }
+  return { hours: hours.slice(0, 24), tomorrow: hours.slice(24), nowHour: local.getUTCHours(), utcOffset: offset / 3600 }
 }

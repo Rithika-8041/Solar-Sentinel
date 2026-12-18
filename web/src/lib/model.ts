@@ -100,10 +100,3 @@ export async function loadModel() {
   }
   return model
 }
-
-export interface StoryDay { date: string; loss: number; alarm: string | null; points: [number, number, number | null][] }
-export interface Story {
-  days: StoryDay[]
-  trust: { home_error: number; shaded_days: number; shaded_days_caught: number; other_days: number; other_days_with_alarm: number }
-}
-export const loadStory = () => get<Story>("story.json")

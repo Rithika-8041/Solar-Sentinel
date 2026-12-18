@@ -1,18 +1,14 @@
 import { useEffect, useState } from "react"
 
 import { Checker } from "@/components/checker"
-import { Story, Trust } from "@/components/story"
-import { loadModel, loadStory, type Model, type Story as StoryData } from "@/lib/model"
+import { loadModel, type Model } from "@/lib/model"
 
 export default function App() {
   const [model, setModel] = useState<Model | null>(null)
-  const [story, setStory] = useState<StoryData | null>(null)
   const [problem, setProblem] = useState("")
 
   useEffect(() => {
-    Promise.all([loadModel(), loadStory()])
-      .then(([m, s]) => { setModel(m); setStory(s) })
-      .catch((error: Error) => setProblem(error.message))
+    loadModel().then(setModel).catch((error: Error) => setProblem(error.message))
   }, [])
 
   if (problem) {
@@ -23,19 +19,15 @@ export default function App() {
       </main>
     )
   }
-  if (!model || !story) {
+  if (!model) {
     return <main className="grid min-h-svh place-items-center bg-[#3f9be6]"><span className="loader" role="status" aria-label="Loading" /></main>
   }
   return (
     <>
-      <main>
-        <Checker model={model} />
-        <Story story={story} />
-        <Trust trust={story.trust} />
-      </main>
+      <main><Checker model={model} /></main>
       <footer className="mx-auto max-w-5xl px-5 py-8 text-sm text-soft">
-        SolarSentinel is a student project. Weather from <a className="underline" href="https://open-meteo.com/">Open-Meteo</a>.
-        Example data from the <a className="underline" href="https://doi.org/10.18434/M3S67G">National Institute of Standards and Technology</a>, averaged to 5 minutes.
+        Student project. Weather from <a className="underline" href="https://open-meteo.com/">Open-Meteo</a>.
+        Trained on data from <a className="underline" href="https://doi.org/10.18434/M3S67G">NIST</a>.
       </footer>
     </>
   )

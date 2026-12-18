@@ -1,13 +1,14 @@
 import { LocateFixed, LoaderCircle, Search } from "lucide-react"
 import { type ReactNode, useEffect, useId, useMemo, useState } from "react"
 
+import { type HourPower, LaterToday } from "@/components/later-today"
 import { Card } from "@/components/ui/card"
 import { SolarScene } from "@/components/ui/solar-scene"
 import { SplineScene } from "@/components/ui/splite"
 import { estimatePanelTemp, formulaShare, type Model, networkShare, type Step } from "@/lib/model"
 import { cn, kw } from "@/lib/utils"
 import { judge, type Level } from "@/lib/verdict"
-import { findPlaces, getToday, type Place, PLACES, type Today } from "@/lib/weather"
+import { findPlaces, getToday, type Hour, type Place, PLACES, type Today } from "@/lib/weather"
 
 /** To use a scene of your own made in Spline, paste its .splinecode link here. */
 const SPLINE_SCENE_URL = ""
@@ -211,6 +212,12 @@ export function Checker({ model }: { model: Model }) {
   const network = source === "place" && today && reading
     ? networkShare(model, pastHour(today, today.hours.indexOf(reading))) * (capacity ?? 0) : null
 
+  const powerFor = (hours: Hour[]): HourPower[] => hours.filter((h) => h.irradiance > 0).map((h) => ({
+    ...h, power: formulaShare(model, h.irradiance, estimatePanelTemp(h.airTemp, h.irradiance)) * (capacity ?? 0) * (normal ?? 1),
+  }))
+  const later = source === "place" && today && sizeOk
+  const moreToday = bright.some((h) => h.hour > (today?.nowHour ?? 24))
+
   const first = bright[0]?.hour ?? 6
   const last = bright.at(-1)?.hour ?? 18
   const height = source === "place" ? (reading?.sunHeight ?? 0.6) : 0.75
@@ -220,6 +227,7 @@ export function Checker({ model }: { model: Model }) {
   const tone = height < 0.12 ? "from-[#2b3f6b] to-[#f2a26a]" : cloud > 0.45 ? "from-[#587896] to-[#dfe8ef]" : "from-[#2c7fcb] to-[#d3ecff]"
 
   return (
+    <>
     <section className={cn("relative overflow-hidden bg-linear-to-b transition-colors lg:min-h-svh", tone)}>
       <div className="relative h-[42svh] min-h-72 pt-10 lg:absolute lg:inset-x-0 lg:top-0 lg:h-svh lg:pt-0">
         {SPLINE_SCENE_URL
@@ -311,6 +319,7 @@ export function Checker({ model }: { model: Model }) {
                     My panels are healthy right now. Use this as their normal.
                   </button>
                 )}
+                {later && <a href="#later" className="mt-3 block w-fit font-semibold text-cell underline">See {moreToday ? "later today" : "tomorrow"}</a>}
                 <details className="mt-4 text-sm text-soft">
                   <summary className="font-semibold text-ink">How was this worked out?</summary>
                   <div className="mt-2 space-y-2">
@@ -327,5 +336,8 @@ export function Checker({ model }: { model: Model }) {
         </Card>
       </div>
     </section>
+    {later && <LaterToday place={place.name === "Your location" ? "your area" : place.name} today={powerFor(today.hours)}
+      tomorrow={powerFor(today.tomorrow)} nowHour={today.nowHour} capacity={capacity} />}
+    </>
   )
 }

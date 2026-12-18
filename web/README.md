@@ -9,7 +9,7 @@ Needs Node.js 22 or newer. From the main SolarSentinel folder:
 
 ```bash
 python src/export_models.py   # once, after training
-python src/export_web.py      # writes web/public/model.json and story.json
+python src/export_web.py      # writes web/public/model.json
 cd web
 npm install
 npm run dev
@@ -25,7 +25,7 @@ src/
 ├── index.css                      colours, fonts and the slider
 ├── components/
 │   ├── checker.tsx                the form, the answer and the 3D picture
-│   ├── story.tsx                  the April 2016 example and the limits
+│   ├── later-today.tsx            expected power for the coming hours
 │   └── ui/                        reusable pieces; shadcn adds new ones here
 │       ├── card.tsx
 │       ├── solar-scene.tsx        the 3D house, sun, clouds and panels
@@ -44,4 +44,4 @@ It then replaces the built-in house. A Spline scene will not react to the number
 ## Publish
 
 On Vercel, import the GitHub repository and set **Root Directory** to `web`. Commit
-`public/model.json` and `public/story.json` first. Open-Meteo is free for non-commercial use.
+`public/model.json` first. Open-Meteo is free for non-commercial use.
